@@ -117,7 +117,7 @@ src/
 
 5. **Open your browser**
    
-   Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
+   Navigate to [https://e-commerce-eight-eta-24.vercel.app/](https://e-commerce-eight-eta-24.vercel.app/) to see the application.
 
 ## 📦 Tech Stack
 
@@ -254,4 +254,4 @@ For support, email [mahmoud.yehia.ibrahim@gmail.com](mailto:mahmoud.yehia.ibrahi
 
 ---
 
-*Last updated: December 2024*
+*Last updated: October 2025*

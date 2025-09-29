@@ -17,6 +17,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import axios, { AxiosError } from "axios";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import Link from "next/link";
 
 export default function Register() {
   const router = useRouter();
@@ -65,7 +66,7 @@ export default function Register() {
   return (
     <>
       <div className="w-[80%] mx-auto my-20">
-        <h4 className="text-center text-2xl font-bold">Register Now</h4>
+        <h4 className="text-center text-2xl font-bold">Create an account</h4>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleRegister)}>
             <FormField
@@ -146,6 +147,7 @@ export default function Register() {
             </Button>
           </form>
         </Form>
+        
       </div>
     </>
   );

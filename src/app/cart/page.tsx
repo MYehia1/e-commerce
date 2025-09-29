@@ -125,9 +125,9 @@ export default function Cart() {
     <>
       {cartItems?.length > 0 ? (
         <div className="container mx-auto my-10 flex flex-col lg:flex-row gap-8">
-          <div className="lg:w-2/3 w-full">
-            <div className="flex items-center justify-between ">
-              <p className="text-2xl font-bold text-center my-8 text-gray-600">
+          <div className="lg:w-2/3 max-w-full">
+            <div className="flex flex-col items-center md:flex-row md:justify-between mb-6">
+              <p className="text-2xl md:text-center font-bold text-center my-8 text-gray-600">
                 Your Shopping Cart - {cartItems?.length} items
               </p>
               <Button
@@ -156,55 +156,53 @@ export default function Cart() {
 
             {/* Cart Table */}
             <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
-              <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-                <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+              <table className="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                <thead className="hidden md:table-header-group text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                   <tr>
-                    <th scope="col" className="px-16 py-3">
+                    <th className="px-16 py-3">
                       <span className="sr-only">Image</span>
                     </th>
-                    <th scope="col" className="px-6 py-3">
-                      Product
-                    </th>
-                    <th scope="col" className="px-6 py-3">
-                      Qty
-                    </th>
-                    <th scope="col" className="px-6 py-3">
-                      Price
-                    </th>
-                    <th scope="col" className="px-6 py-3">
-                      Action
-                    </th>
+                    <th className="px-6 py-3">Product</th>
+                    <th className="px-6 py-3">Qty</th>
+                    <th className="px-6 py-3">Price</th>
+                    <th className="px-6 py-3">Action</th>
                   </tr>
                 </thead>
+
                 <tbody>
                   {cartItems?.map((product: CartProduct) => (
                     <tr
                       key={product._id}
-                      className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600"
+                      className="block md:table-row bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 mb-4 md:mb-0 rounded-lg md:rounded-none"
                     >
-                      <td className="p-4">
-                        <Link
-                          className="inline-block"
-                          href={`/products/${product.product._id}`}
-                        >
+                      {/* Image */}
+                      <td className="block md:table-cell p-4 text-center md:text-left">
+                        <Link href={`/products/${product.product._id}`}>
                           <Image
-                            width={250}
-                            height={250}
+                            width={80}
+                            height={80}
                             src={product.product.imageCover}
-                            className="w-16 md:w-32 max-w-full max-h-full"
+                            className="mx-auto w-20 h-20 object-cover rounded"
                             alt={product.product.title}
                           />
                         </Link>
                       </td>
-                      <td className="px-6 py-4 font-semibold text-gray-900 dark:text-white">
-                        <Link href={`/products/${product.product._id}`}>
-                          {product.product.title}
-                        </Link>
+
+                      {/* Product */}
+                      <td className="block text-center md:text-left md:table-cell px-6 py-2 font-semibold text-gray-900 dark:text-white">
+                        <span className="md:hidden font-medium text-gray-500">
+                          Product:
+                        </span>
+                        {product.product.title}
                       </td>
-                      <td className="px-6 py-4">
-                        <div className="flex items-center">
+
+                      {/* Qty */}
+                      <td className="block md:table-cell text-center md:text-left px-6 py-2">
+                        <span className="md:hidden font-medium  text-gray-500">
+                          Qty:
+                        </span>
+                        <div className="flex justify-center md:inline-flex items-center md:justify-start gap-2">
                           <button
-                            disabled={updateDisable}
                             onClick={() =>
                               handleUpdateCart(
                                 product.product._id,
@@ -212,56 +210,13 @@ export default function Cart() {
                                 "minus"
                               )
                             }
-                            className="inline-flex cursor-pointer items-center justify-center p-1 me-3 text-sm font-medium h-6 w-6 text-gray-500 bg-white border border-gray-300 rounded-full focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700 disabled:cursor-not-allowed "
-                            type="button"
-                          >
-                            <svg
-                              className="w-3 h-3"
-                              aria-hidden="true"
-                              xmlns="http://www.w3.org/2000/svg"
-                              fill="none"
-                              viewBox="0 0 18 2"
-                            >
-                              <path
-                                stroke="currentColor"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M1 1h16"
-                              />
-                            </svg>
-                          </button>
-                          <div>
-                            {product.product._id === currentId ? (
-                              loadingUpdate ? (
-                                <div role="status">
-                                  <svg
-                                    aria-hidden="true"
-                                    className="inline w-6 h-6 text-gray-200 animate-spin dark:text-gray-600 fill-green-500"
-                                    viewBox="0 0 100 101"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path
-                                      d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
-                                      fill="currentColor"
-                                    />
-                                    <path
-                                      d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
-                                      fill="currentFill"
-                                    />
-                                  </svg>
-                                  <span className="sr-only">Loading...</span>
-                                </div>
-                              ) : (
-                                <span>{product.count}</span>
-                              )
-                            ) : (
-                              <span>{product.count}</span>
-                            )}
-                          </div>
-                          <button
                             disabled={updateDisable}
+                            className="size-8 flex items-center justify-center border rounded-full"
+                          >
+                            -
+                          </button>
+                          <span>{product.count}</span>
+                          <button
                             onClick={() =>
                               handleUpdateCart(
                                 product.product._id,
@@ -269,38 +224,33 @@ export default function Cart() {
                                 "add"
                               )
                             }
-                            className="inline-flex cursor-pointer items-center justify-center h-6 w-6 p-1 ms-3 text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-full focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:bg-gray-700 dark:hover:border-gray-600 dark:focus:ring-gray-700 disabled:cursor-not-allowed"
-                            type="button"
+                            disabled={updateDisable}
+                            className="size-8 flex items-center justify-center border rounded-full"
                           >
-                            <span className="sr-only">Quantity button</span>
-                            <svg
-                              className="w-3 h-3"
-                              aria-hidden="true"
-                              xmlns="http://www.w3.org/2000/svg"
-                              fill="none"
-                              viewBox="0 0 18 18"
-                            >
-                              <path
-                                stroke="currentColor"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M9 1v16M1 9h16"
-                              />
-                            </svg>
+                            +
                           </button>
                         </div>
                       </td>
-                      <td className="px-6 py-4 font-semibold text-gray-900 dark:text-white">
+
+                      {/* Price */}
+                      <td className="block md:table-cell text-center md:text-left px-6 py-2 font-semibold text-gray-900 dark:text-white">
+                        <span className="md:hidden font-medium text-gray-500">
+                          Price:
+                        </span>
                         {product.price * product.count} EGP
                       </td>
-                      <td className="px-6 py-4">
+
+                      {/* Action */}
+                      <td className="block text-right md:table-cell px-6 py-2">
+                        <span className="md:hidden font-medium text-gray-500">
+                          Remove
+                        </span>
                         <button
-                          disabled={removeDisable}
                           onClick={() => handleRemoveItem(product.product._id)}
-                          className="font-medium text-red-600 dark:text-red-500 hover:underline cursor-pointer disabled:cursor-not-allowed disabled:text-slate-400 disabled:hover:no-underline"
+                          disabled={removeDisable}
+                          className="text-red-600 dark:text-red-500 disabled:text-slate-400"
                         >
-                          <i className="fa-solid fa-trash text-xl"></i>
+                          <i className="fa-solid fa-trash"></i>
                         </button>
                       </td>
                     </tr>

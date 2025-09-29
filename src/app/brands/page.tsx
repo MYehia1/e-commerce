@@ -6,15 +6,25 @@ import { brandsType } from "@/types/brands.type";
 import InfoCard from "../_components/InfoCard/InfoCard";
 
 export default function Brands() {
+  const [isLoading, setIsLoading] = useState(true);
   const [brands, setBrands] = useState([]);
   async function handleAllBrands() {
     const res = await getAllBrands();
     setBrands(res.data);
+    setIsLoading(false);
   }
 
   useEffect(() => {
     handleAllBrands();
   }, []);
+
+  if (isLoading) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <span className="loader"></span>
+      </div>
+    );
+  }
 
   return (
     <>

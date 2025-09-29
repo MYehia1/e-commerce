@@ -23,8 +23,17 @@ export default function RelatedProducts({
 }) {
   return (
     <div className="w-[80%] mx-auto my-6">
-      <span className="font-bold text-xl mb-12 ">Related Products</span>
-      <Swiper spaceBetween={10} slidesPerView={5}>
+      <span className="font-bold text-xl mb-12 block">Related Products</span>
+      <Swiper
+        spaceBetween={10}
+        slidesPerView={1.2}
+        breakpoints={{
+          640: { slidesPerView: 2, spaceBetween: 15 }, 
+          768: { slidesPerView: 3, spaceBetween: 20 }, 
+          1024: { slidesPerView: 4, spaceBetween: 25 }, 
+          1280: { slidesPerView: 5, spaceBetween: 30 },  
+        }}
+      >
         {relatedProducts?.data?.length > 0 &&
           relatedProducts.data.map((product: ProductType) => (
             <SwiperSlide key={product._id}>

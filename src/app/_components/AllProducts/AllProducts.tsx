@@ -4,6 +4,7 @@ import SingleProduct from '../SingleProduct/SingleProduct';
 import { ProductType } from '@/types/product.type';
 
 export default async function AllProducts() {
+  
     const data = await getAllProducts();
   return (
     <>

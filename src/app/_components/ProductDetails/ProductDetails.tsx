@@ -9,10 +9,16 @@ export default function ProductDetails({ data }:{data:ProductType}) {
   return (
     <>
       <div className="container mt-10 mx-auto w-full lg:w-[80%] flex items-center">
-        <div className="w-1/4">
-          <Image src={data.imageCover} width={1000} height={1000} alt="" />
+        <div className="w-1/3 ml-2">
+          <Image
+            src={data.imageCover}
+            width={1000}
+            height={1000}
+            className="object-cover rounded-lg"
+            alt={data.title}
+          />
         </div>
-        <div className="w-3/4 p-4 flex flex-col gap-3">
+        <div className="w-2/3 p-4 flex flex-col gap-3">
           <span className="font-medium text-lg">{data.title}</span>
           <span>{data.description}</span>
           <span>{data.category.name}</span>
@@ -24,8 +30,8 @@ export default function ProductDetails({ data }:{data:ProductType}) {
             </span>
           </div>
           <div className="w-full flex justify-between items-center ">
-          <AddCartBtn id={data._id} />
-          <FavItemBtn id={data._id} />
+            <AddCartBtn id={data._id} />
+            <FavItemBtn id={data._id} />
           </div>
         </div>
       </div>
